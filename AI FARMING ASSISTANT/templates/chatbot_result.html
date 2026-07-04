@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chatbot Response</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>🤖 AI Farming Assistant</h1>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/crop">Crop Recommendation</a>
+    <a href="/disease">Disease Detection</a>
+    <a href="/weather">Weather</a>
+    <a href="/chatbot">Ask Another Question</a>
+</nav>
+
+<div class="container">
+
+    <div class="result-box">
+
+        <h2>Your Question</h2>
+
+        <p class="question">
+            {{ question }}
+        </p>
+
+        <hr>
+
+        <h2>AI Recommendation</h2>
+
+        <p class="answer">
+            {{ answer }}
+        </p>
+
+        <br>
+
+        <a href="/chatbot" class="btn">
+            Ask Another Question
+        </a>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 AI Farming Assistant | AI Response</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

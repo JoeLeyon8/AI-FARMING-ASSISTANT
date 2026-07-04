@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disease Detection</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>🦠 Disease Detection</h1>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/crop">Crop Recommendation</a>
+    <a href="/weather">Weather</a>
+    <a href="/chatbot">AI Chatbot</a>
+</nav>
+
+<div class="container">
+
+    <h2>Select the Plant Disease</h2>
+
+    <form action="/disease" method="POST">
+
+        <label><b>Choose Disease</b></label><br><br>
+
+        <select name="disease" required>
+
+            <option value="">-- Select Disease --</option>
+
+            <option value="Leaf Spot">Leaf Spot</option>
+
+            <option value="Powdery Mildew">Powdery Mildew</option>
+
+            <option value="Bacterial Wilt">Bacterial Wilt</option>
+
+            <option value="Healthy">Healthy Plant</option>
+
+        </select>
+
+        <br><br>
+
+        <button type="submit" class="btn">
+            Detect Disease
+        </button>
+
+    </form>
+
+    {% if result %}
+
+    <div class="result-box">
+
+        <h2>Disease Analysis</h2>
+
+        <h3 style="color:green;">
+            {{ result }}
+        </h3>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+<footer>
+
+    <p>© 2026 AI Farming Assistant</p>
+
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

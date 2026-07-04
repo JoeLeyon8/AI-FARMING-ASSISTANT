@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Information</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>🌦 Weather Information</h1>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/crop">Crop Recommendation</a>
+    <a href="/disease">Disease Detection</a>
+    <a href="/chatbot">AI Chatbot</a>
+</nav>
+
+<div class="container">
+
+    <h2>Current Weather Report</h2>
+
+    <div class="weather-card">
+
+        <h3>🌡 Temperature</h3>
+        <p>{{ weather.temperature }}</p>
+
+        <h3>💧 Humidity</h3>
+        <p>{{ weather.humidity }}</p>
+
+        <h3>🌧 Rainfall Chance</h3>
+        <p>{{ weather.rainfall }}</p>
+
+        <h3>☁ Weather Condition</h3>
+        <p>{{ weather.condition }}</p>
+
+    </div>
+
+    <div class="tips">
+
+        <h3>🌱 Farming Tips</h3>
+
+        <ul>
+            <li>Water crops early in the morning.</li>
+            <li>Apply fertilizers after rainfall.</li>
+            <li>Monitor pests regularly.</li>
+            <li>Ensure proper drainage during monsoon.</li>
+            <li>Store harvested crops in a dry place.</li>
+        </ul>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 AI Farming Assistant</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Recommendation</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>🌾 Crop Recommendation</h1>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/disease">Disease Detection</a>
+    <a href="/weather">Weather</a>
+    <a href="/chatbot">AI Chatbot</a>
+</nav>
+
+<div class="container">
+
+    <h2>Enter Farming Details</h2>
+
+    <form action="/crop" method="POST">
+
+        <label><b>Select Season</b></label><br><br>
+
+        <select name="season" required>
+            <option value="">-- Select Season --</option>
+            <option value="Summer">Summer</option>
+            <option value="Monsoon">Monsoon</option>
+            <option value="Winter">Winter</option>
+        </select>
+
+        <br><br>
+
+        <label><b>Select Soil Type</b></label><br><br>
+
+        <select name="soil" required>
+            <option value="">-- Select Soil --</option>
+            <option value="Loamy">Loamy</option>
+            <option value="Clay">Clay</option>
+            <option value="Sandy">Sandy</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit" class="btn">
+            Get Recommendation
+        </button>
+
+    </form>
+
+    {% if recommendation %}
+
+    <div class="result-box">
+
+        <h3>Recommended Crop</h3>
+
+        <h2 style="color:green;">
+            {{ recommendation }}
+        </h2>
+
+        <p>
+            This crop is suitable based on the selected
+            season and soil type.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+<footer>
+
+    <p>© 2026 AI Farming Assistant</p>
+
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
